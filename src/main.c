@@ -16,12 +16,15 @@ int main(int argc, char **argv)
         return 84;
     }
     check_arguments(argc, argv, &info);
-    if (info.option_p)
-        printf("Tracing PID: %d\n", info.pid);
-    if (info.option_s)
-        printf("Detailed arguments enabled.\n");
-    if (info.command)
-        printf("Executing command: %s\n", info.command);
     detect_architecture(&info);
+    if (info.arch == ARCH_UNKNOWN) {
+        fprintf(stderr, "Unknown architecture\n");
+        return 84;
+    } else if (info.arch == ARCH_X86_64) {
+        my_trace(&info);
+    } else {
+        fprintf(stderr, "Architecture not supported\n");
+        return 84;
+    }
     return 0;
 }
