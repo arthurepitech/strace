@@ -64,7 +64,7 @@ pid_t get_child_pid(t_strace_info *info)
     } else {
         child = fork();
         if (child == 0) {
-            ptrace(PTRACE_TRACEME, 0, NULL, NULL) == -1)
+            ptrace(PTRACE_TRACEME, 0, NULL, NULL);
             execvp(info->command, info->argv);
             perror("execvp");
             exit(EXIT_FAILURE);
