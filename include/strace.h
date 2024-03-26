@@ -11,6 +11,7 @@
 #include <stdio.h>
 #include <string.h>
 #include <stdlib.h>
+#include "syscall.h"
 
 typedef enum e_architecture {
     ARCH_X86_64,
@@ -32,3 +33,4 @@ typedef struct s_strace_info {
 
 void check_arguments(int argc, char **argv, t_strace_info *info);
 void detect_architecture(t_strace_info *info);
+void my_trace(t_strace_info *info);

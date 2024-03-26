@@ -12,6 +12,7 @@ MAIN 		=	src/main.c
 
 SRC			=	src/check_arguments.c 		\
 				src/detect_architecture.c	\
+				src/display_trace.c			\
 
 OBJ			=	$(SRC:.c=.o)	\
 				$(MAIN:.c=.o)	\
