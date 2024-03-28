@@ -2,29 +2,24 @@
 ** EPITECH PROJECT, 2024
 ** strace
 ** File description:
-** main
+** Entry point
 */
 
-#include "../include/strace.h"
+#include <unistd.h>
+#include "options.h"
+#include "tracer.h"
 
 int main(int argc, char **argv)
 {
-    t_strace_info info;
+    options_t options;
 
-    if (argc < 2) {
-        fprintf(stderr, "Usage: ./strace [-s] [-p <pid>|<command>]\n");
+    switch (options_parse(argc, argv, &options)) {
+    case OPTIONS_HELP:
+        options_usage(options.program, STDOUT_FILENO);
+        return 0;
+    case OPTIONS_ERROR:
         return 84;
+    default:
+        return tracer_run(&options);
     }
-    check_arguments(argc, argv, &info);
-    detect_architecture(&info);
-    if (info.arch == ARCH_UNKNOWN) {
-        fprintf(stderr, "Unknown architecture\n");
-        return 84;
-    } else if (info.arch == ARCH_X86_64) {
-        my_trace(&info);
-    } else {
-        fprintf(stderr, "Architecture not supported\n");
-        return 84;
-    }
-    return 0;
 }

@@ -1,0 +1,130 @@
+# How strace shows the arguments of the system calls it decodes, used by
+# gen_syscall_table.py. Columns: ABI (x86_64, i386 or * for both), name,
+# return kind (int, hex, octal, fcntl, thread_area, none), then one kind
+# per argument,
+# or "-" for none. Kinds are the ARG_ names of include/syscall_table.h,
+# in lower case. "skip" marks a register printed by another argument.
+
+*       read                    int     fd buf_out ulong
+*       write                   int     fd buf_in ulong
+*       open                    int     path open_flags open_mode
+*       close                   int     fd
+x86_64  stat                    int     path stat_out
+x86_64  fstat                   int     fd stat_out
+x86_64  lstat                   int     path stat_out
+*       poll                    int     pollfds uint int
+x86_64  lseek                   int     fd long seek_whence
+i386    lseek                   int     fd long seek_whence
+x86_64  mmap                    hex     ptr ulong mmap_prot mmap_flags fd hex
+i386    mmap2                   hex     ptr ulong mmap_prot mmap_flags fd hex
+*       mprotect                int     ptr ulong mmap_prot
+*       munmap                  int     ptr ulong
+*       brk                     hex     ptr
+*       rt_sigaction            int     signal sigaction_in sigaction_out ulong
+*       rt_sigprocmask          int     sigmask_how sigset_in sigset_out ulong
+*       rt_sigreturn            int     sigreturn_mask
+i386    sigreturn               int     sigreturn_mask
+*       ioctl                   int     fd ioctl_request ioctl_arg
+x86_64  pread64                 int     fd buf_out ulong long
+x86_64  pwrite64                int     fd buf_in ulong long
+*       readv                   int     fd iovec_out int
+*       writev                  int     fd iovec_in int
+*       access                  int     path access_mode
+*       pipe                    int     pipe_fds_out
+*       sched_yield             int     -
+*       mremap                  hex     ptr ulong ulong mremap_flags ptr
+*       madvise                 int     ptr ulong madvise_advice
+*       dup                     int     fd
+*       dup2                    int     fd fd
+*       pause                   int     -
+x86_64  nanosleep               int     timespec_in timespec_out
+i386    nanosleep               int     timespec32_in timespec32_out
+*       alarm                   int     uint
+*       getpid                  int     -
+x86_64  socket                  int     socket_family socket_type int
+x86_64  connect                 int     fd sockaddr_in int
+x86_64  clone                   int     clone skip skip skip skip
+i386    clone                   int     clone skip skip skip skip
+*       fork                    int     -
+*       vfork                   int     -
+*       execve                  int     path argv envp
+*       exit                    none    int
+*       wait4                   int     int wait_status_out wait_options rusage_out
+i386    waitpid                 int     int wait_status_out wait_options
+*       kill                    int     int signal
+*       uname                   int     utsname_out
+*       fcntl                   fcntl   fd fcntl_cmd fcntl_arg
+i386    fcntl64                 fcntl   fd fcntl_cmd fcntl_arg
+*       fsync                   int     fd
+*       ftruncate               int     fd long
+*       getdents64              int     fd dirents_out uint
+*       getcwd                  int     cwd_out ulong
+*       chdir                   int     path
+*       fchdir                  int     fd
+*       rename                  int     path path
+*       mkdir                   int     path octal
+*       rmdir                   int     path
+*       creat                   int     path octal
+*       link                    int     path path
+*       unlink                  int     path
+*       symlink                 int     path path
+*       readlink                int     path string_out ulong
+*       chmod                   int     path octal
+*       fchmod                  int     fd octal
+*       umask                   octal   octal
+x86_64  getrlimit               int     rlimit_resource rlimit_out
+i386    ugetrlimit              int     rlimit_resource rlimit_out
+*       getuid                  int     -
+*       getgid                  int     -
+*       geteuid                 int     -
+*       getegid                 int     -
+i386    getuid32                int     -
+i386    getgid32                int     -
+i386    geteuid32               int     -
+i386    getegid32               int     -
+*       getppid                 int     -
+*       getpgrp                 int     -
+*       setsid                  int     -
+x86_64  arch_prctl              int     arch_prctl_code arch_prctl_addr
+i386    set_thread_area         thread_area user_desc
+*       gettid                  int     -
+*       set_tid_address         int     ptr
+*       restart_syscall         int     restart
+x86_64  clock_gettime           int     clockid timespec_out
+x86_64  clock_nanosleep         int     clockid timer_flags timespec_in timespec_out
+i386    clock_gettime64         int     clockid timespec_out
+i386    clock_nanosleep_time64  int     clockid timer_flags timespec_in timespec_out
+*       exit_group              none    int
+*       tgkill                  int     int int signal
+*       tkill                   int     int signal
+*       openat                  int     dirfd path open_flags open_mode
+*       mkdirat                 int     dirfd path octal
+x86_64  newfstatat              int     dirfd path stat_out at_flags
+i386    fstatat64               int     dirfd path stat64_out at_flags
+i386    stat64                  int     path stat64_out
+i386    lstat64                 int     path stat64_out
+i386    fstat64                 int     fd stat64_out
+*       unlinkat                int     dirfd path at_flags
+*       renameat                int     dirfd path dirfd path
+*       readlinkat              int     dirfd path string_out ulong
+*       faccessat               int     dirfd path access_mode
+*       faccessat2              int     dirfd path access_mode at_flags
+*       set_robust_list         int     ptr ulong
+*       pipe2                   int     pipe_fds_out pipe_flags
+*       dup3                    int     fd fd dup3_flags
+*       prlimit64               int     int rlimit_resource rlimit_in rlimit_out
+*       getrandom               int     random_out ulong random_flags
+*       statx                   int     dirfd path statx_flags statx_mask statx_out
+*       rseq                    int     ptr hex int hex
+*       futex                   int     ptr futex_op skip skip skip skip
+*       getxattr                int     path string buf_out ulong
+*       lgetxattr               int     path string buf_out ulong
+*       fgetxattr               int     fd string buf_out ulong
+x86_64  fadvise64               int     fd long ulong fadvise_advice
+i386    fadvise64_64            int     fd hex hex hex hex fadvise_advice
+# 64-bit offsets split over two registers: same count as strace.
+x86_64  preadv                  int     fd iovec_out int long
+x86_64  pwritev                 int     fd iovec_in int long
+i386    vm86                    int     hex hex hex hex hex
+i386    lookup_dcookie          int     hex hex ptr ulong
+i386    fanotify_mark           int     fd uint hex hex dirfd path

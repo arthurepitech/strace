@@ -1,0 +1,35 @@
+# name|mode|command, run from tests/fixtures/bin, for the bonus build: flags
+# by name and 32-bit programs. Mode -s compares with strace's default output,
+# mode hex with strace -e raw=all. The command is split on spaces, or on tabs
+# when it holds one. ls leaves out what can change between the two runs: the
+# times, and /proc, whose link count follows the number of processes on the
+# machine.
+nolibc_s|-s|./nolibc
+nolibc_hex|hex|./nolibc
+hello_s|-s|./hello
+hello_hex|hex|./hello
+hello_static_s|-s|./hello_static
+hello_static_hex|hex|./hello_static
+files_s|-s|./files
+files_hex|hex|./files
+files_static_s|-s|./files_static
+signals_s|-s|./signals
+signals_hex|hex|./signals
+signals_static_s|-s|./signals_static
+segfault_s|-s|./segfault
+segfault_hex|hex|./segfault
+exit_code_s|-s|./exit_code
+abort_s|-s|./abort
+fork_wait_s|-s|./fork_wait
+fork_wait_hex|hex|./fork_wait
+strings_s|-s|./strings
+strings_static_s|-s|./strings_static
+interrupted_s|-s|./interrupted
+interrupted_hex|hex|./interrupted
+sleeper_static_s|-s|./sleeper_static
+args_s|-s|/bin/echo	quoted "arg"	tab	here
+true_s|-s|/bin/true
+ls_s|-s|/bin/ls -l --time-style=+ --ignore=proc /
+cat_s|-s|/bin/cat /etc/hostname
+missing_file_s|-s|/bin/cat /no/such/file
+hello32_static_s|-s|./hello32_static

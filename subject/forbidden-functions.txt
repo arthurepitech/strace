@@ -1,0 +1,22 @@
+# What the subject forbids, read by ci/check_subject.py and the site: "The use of system,
+# exec* or any other method to bypass the project by calling the system's strace is of
+# course forbidden." One shell pattern per line. execve is not here: starting the traced
+# program is the point; the check proves it runs nothing else.
+# The exec family, but for execve.
+execl*
+execv
+execvp*
+fexecve
+# A shell, or a new process that could load another program.
+system
+popen
+wordexp
+posix_spawn*
+vfork
+clone
+clone3
+# Indirect routes to execve: a raw system call, or a function looked up at run time.
+syscall
+dlopen
+dlsym
+dlvsym

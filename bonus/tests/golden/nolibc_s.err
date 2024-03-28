@@ -1,0 +1,7 @@
+execve("./nolibc", ["./nolibc"], ENVP /* 0 vars */) = 0
+write(1, "hello from a program without lib"..., 34) = 34
+openat(AT_FDCWD, "/does/not/exist", O_RDONLY) = -1 ENOENT (No such file or directory)
+close(99)                               = -1 EBADF (Bad file descriptor)
+getpid()                                = PID
+exit_group(5)                           = ?
++++ exited with 5 +++

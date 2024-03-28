@@ -1,0 +1,7 @@
+execve(PATH, ARGV, ENVP) = 0
+write(0x1, 0x402020, 0x22) = 0x22
+openat(0xffffffffffffff9c, 0x402000, 0, 0) = 0xfffffffffffffffe
+close(0x63) = 0xfffffffffffffff7
+getpid() = PID
+exit_group(0x5) = ?
++++ exited with 5 +++

@@ -1,0 +1,5 @@
+# "The use of PTRACE_SYSCALL and PTRACE_SYSEMU are forbidden." Read by ci/check_subject.py
+# and the site. PTRACE_SYSEMU_SINGLESTEP is a variant of PTRACE_SYSEMU.
+PTRACE_SYSCALL
+PTRACE_SYSEMU
+PTRACE_SYSEMU_SINGLESTEP

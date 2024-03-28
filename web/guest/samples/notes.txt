@@ -1,0 +1,3 @@
+Three lines to read.
+The kernel copies them into the program's memory.
+Then the program writes them to /tmp/copy.txt.
