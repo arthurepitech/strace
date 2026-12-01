@@ -1,0 +1,8 @@
+# name|arguments of strace, run from tests/fixtures/bin with an empty environment
+nolibc_hex|./nolibc
+nolibc_s|-s ./nolibc
+usage|--help
+no_command|
+missing_command|./does_not_exist
+bad_option|-x ./nolibc
+bad_pid|-p abc

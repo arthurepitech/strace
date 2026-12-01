@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>strace: watch a program talk to Linux, in your browser</title>
+    <meta name="description" content="A strace written in C traces real programs on Linux, in a PC emulated in this tab: every system call with its arguments and result, every signal. No server runs the programs." />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0a0c10" />
+    <meta property="og:title" content="strace, in your browser" />
+    <meta property="og:description" content="System call tracing in C, on Linux in an emulated PC." />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <a class="skip-link" href="#demo">Skip to the demo</a>
+    <header class="topbar">
+      <div class="topbar__inner">
+        <a class="brand" href="#top">
+          <img class="brand__mark" src="./favicon.svg" alt="" width="28" height="28" />
+          <span class="brand__name">strace</span>
+        </a>
+        <nav class="topbar__nav" aria-label="Sections">
+          <a href="#rules">Rules</a>
+          <a href="#tool">What it shows</a>
+          <a href="#demo">Try it</a>
+          <a href="#architecture">Architecture</a>
+          <a href="#quality">Tests</a>
+        </nav>
+        <ul class="topbar__links" aria-label="Elsewhere">
+          <li><a class="subject-link" href="https://github.com/Studio-17/Epitech-Subjects/blob/main/Semester-4/B-PSU-402/Strace/Strace/strace.pdf" target="_blank" rel="noopener noreferrer" aria-label="The Epitech subject: PDF in Studio-17/Epitech-Subjects on GitHub"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h6"/></svg><span class="subject-link__label">Subject</span></a></li>
+          <li><a class="icon-link" href="https://github.com/arthurepitech/strace" target="_blank" rel="noopener noreferrer" aria-label="Source code on GitHub (opens in a new tab)" title="Source code on GitHub"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" /></svg></a></li>
+          <li><a class="icon-link" href="https://www.linkedin.com/in/arthur-dossantos-tech/" target="_blank" rel="noopener noreferrer" aria-label="Arthur Dos Santos on LinkedIn (opens in a new tab)" title="Arthur Dos Santos on LinkedIn"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" /></svg></a></li>
+        </ul>
+      </div>
+    </header>
+
+    <div class="page">
+      <main id="top">
+        <section class="hero" aria-labelledby="hero-title">
+          <div class="hero__text">
+            <p class="eyebrow">System call tracing, running in your browser</p>
+            <h1 id="hero-title">strace</h1>
+            <p class="lede">
+              A program cannot open a file, print a line or start another program by itself: it
+              asks the Linux kernel, through system calls. strace shows each request as it
+              happens, with its arguments and the kernel's answer. This one is written in C and
+              traces real programs on Linux, in a PC emulated on this page.
+            </p>
+            <div class="hero__actions">
+              <a class="button button--primary" href="#demo">Try it now</a>
+              <a class="button" href="#tool">What is a system call?</a>
+            </div>
+            <p class="hero__privacy">Everything runs in this tab: no server runs the programs.</p>
+          </div>
+          <section class="project-card" aria-label="About the project">
+            <dl>
+              <div>
+                <dt>School</dt>
+                <dd><span class="tag tag--accent">Epitech</span><span class="tag">Tek2</span></dd>
+              </div>
+              <div>
+                <dt>Timeline</dt>
+                <dd><span class="tag">2024</span></dd>
+              </div>
+              <div>
+                <dt>Stack</dt>
+                <dd><span class="tag">C11</span><span class="tag">ptrace</span><span class="tag">Linux</span><span class="tag">v86</span><span class="tag">TypeScript</span></dd>
+              </div>
+              <div>
+                <dt>Skills</dt>
+                <dd><span class="tag">Linux internals</span><span class="tag">Debugging tools</span><span class="tag">Testing</span></dd>
+              </div>
+            </dl>
+          </section>
+        </section>
+
+        <ul class="metrics" aria-label="Key figures">
+          <li><strong>29</strong><span>traces identical to strace 6.1</span></li>
+          <li><strong>802</strong><span>system calls known: 362 on x86-64, 440 on i386</span></li>
+          <li>
+            <strong>2</strong><span>output forms</span>
+            <span class="metrics__tags"><span class="tag">hexadecimal</span><span class="tag">decoded (-s)</span></span>
+          </li>
+          <li><strong>5.6 MB</strong><span>to download: a PC, Linux and the tools</span></li>
+        </ul>
+
+        <section class="section" id="rules" aria-labelledby="rules-title">
+          <header class="section-head">
+            <p class="section-head__index">01</p>
+            <h2 id="rules-title">The subject's rules</h2>
+            <p>
+              The school's subject says what strace must do, which libraries it may use, and how
+              it may not work. Here are its rules, and the proof, taken from the compiled program
+              on every push.
+            </p>
+          </header>
+          <div class="rules">
+            <article class="rules__card">
+              <h3>What the subject imposes</h3>
+              <dl class="rules__list">
+                <div>
+                  <dt>Program</dt>
+                  <dd class="rules__tags"><span class="tag">strace</span></dd>
+                </div>
+                <div>
+                  <dt>Language</dt>
+                  <dd class="rules__tags"><span class="tag">C</span></dd>
+                </div>
+                <div>
+                  <dt>Makefile</dt>
+                  <dd class="rules__tags"><span class="tag">all</span><span class="tag">re</span><span class="tag">clean</span><span class="tag">fclean</span></dd>
+                </div>
+                <div>
+                  <dt>Behaviour</dt>
+                  <dd>Runs a program, or attaches to one with <code>-p</code>, and prints each system call: arguments and result in hexadecimal by default, <code>?</code> when the call does not return; with <code>-s</code>, as close as possible to the strace of the system.</dd>
+                </div>
+                <div>
+                  <dt>System</dt>
+                  <dd class="rules__tags"><span class="tag">Linux</span><span class="tag">x86-64</span></dd>
+                </div>
+                <div>
+                  <dt>Errors</dt>
+                  <dd>A message on the error output, then exit status 84 (0 when all went well).</dd>
+                </div>
+                <div>
+                  <dt>Bonuses</dt>
+                  <dd>Flags by name, 32-bit programs, other processors, other systems, kept in a <code>bonus/</code> directory. This delivery has the first two there: <code>bonus/Makefile</code> builds <code>bonus/strace</code>.</dd>
+                </div>
+              </dl>
+            </article>
+            <article class="rules__card">
+              <h3>Libraries and forbidden ways</h3>
+              <blockquote class="rules__quote">
+                <p>The following libraries are allowed: libc, libelf, libm.</p>
+                <p>The use of PTRACE_SYSCALL and PTRACE_SYSEMU are forbidden.</p>
+                <p>The use of system, exec* or any other method to bypass the project by calling the system’s strace is of course forbidden.</p>
+              </blockquote>
+              <p>So this strace runs the program one instruction at a time and watches for the instructions that make a system call. The check accepts these libraries:</p>
+              <div id="subject-libraries"></div>
+              <p>and refuses these functions and ptrace requests. execve stays allowed: it starts the traced program, and the check proves it runs nothing else.</p>
+              <div id="subject-forbidden"></div>
+              <div id="subject-requests"></div>
+              <p class="rules__card-note">
+                The lists are kept in <code>subject/</code>; CI compares them with what <code>readelf -d</code> and <code>nm -u</code> find in the compiled program, and with what the real strace sees it do.
+              </p>
+            </article>
+            <article class="rules__card rules__card--wide">
+              <h3>Checked on every push</h3>
+              <p class="rules__intro">
+                CI builds strace and its bonus build for x86-64 Linux with their Makefiles, lists
+                the libraries and functions they import, then runs each under the real strace,
+                starting a program and attached to one, to record its ptrace requests and the
+                programs it runs.
+              </p>
+              <div id="subject-check"><p class="check__pending">Reading the recording of the check…</p></div>
+            </article>
+            <article class="rules__card rules__card--wide">
+              <h3>Where it differs from the real strace, on purpose</h3>
+              <ul class="rules__differences">
+                <li>Without <code>-s</code>, every argument is a raw number in hexadecimal, as the subject asks, where the real strace decodes by default. The comparison holds that form against <code>strace -e raw=all</code>.</li>
+                <li>Errors exit with 84, where the real strace returns 1, and <code>--help</code> prints the usage line of the subject. The tests expect both.</li>
+                <li>The main program prints constants and flags as numbers, as <code>strace -X raw</code> does, since naming them is a bonus. Its comparisons with strace 6.1 use <code>-X raw</code>; the bonus build is compared with strace's default output.</li>
+                <li>This page runs the bonus build, compiled for i386 with musl: the PC emulated here is 32-bit, and 32-bit programs are a bonus of the subject. The check above is on the native x86-64 programs.</li>
+              </ul>
+              <div class="rules__source">
+                <a class="button" href="https://github.com/Studio-17/Epitech-Subjects/blob/main/Semester-4/B-PSU-402/Strace/Strace/strace.pdf" target="_blank" rel="noopener noreferrer">Read the subject</a>
+                <p>The public copy is edition 2.3. The project followed edition 3.1, which adds the rule against calling the system's strace.</p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="section" id="tool" aria-labelledby="tool-title">
+          <header class="section-head">
+            <p class="section-head__index">02</p>
+            <h2 id="tool-title">What strace shows</h2>
+            <p>
+              Every line is one request a program made to the kernel. Engineers read these lines
+              when a program fails without saying why: the file it could not open, the permission
+              it lacked, the signal that stopped it.
+            </p>
+          </header>
+          <div class="tools">
+            <article class="tool-card">
+              <header class="tool-card__head">
+                <code class="tool-card__name">-s</code>
+                <h3>Decoded, like the real strace</h3>
+              </header>
+              <p>
+                Numbers in decimal, text in quotes, structures field by field, and the name of the
+                error when a call fails. Flags by name are a bonus: the main program prints them as
+                numbers, like <code>strace -X raw</code>.
+              </p>
+              <pre class="snippet" tabindex="0" aria-label="Example: strace -s of a program that opens a missing file"><code><span class="t-prompt">$</span> ./strace -s ./files
+<span class="t-call">open</span>(<span class="t-string">"notes.txt"</span>, <span class="t-flag">O_RDONLY</span>|<span class="t-flag">O_LARGEFILE</span>) = <span class="t-result">3</span>
+<span class="t-call">read</span>(<span class="t-number">3</span>, <span class="t-string">"Three lines to read.\nThe kernel "</span>..., <span class="t-number">128</span>) = <span class="t-result">118</span>
+<span class="t-dim">...</span>
+<span class="t-call">open</span>(<span class="t-string">"missing.txt"</span>, <span class="t-flag">O_RDONLY</span>|<span class="t-flag">O_LARGEFILE</span>) = <span class="t-error">-1 ENOENT (No such file or directory)</span>
+<span class="t-call">close</span>(<span class="t-number">42</span>)                               = <span class="t-error">-1 EBADF (Bad file descriptor)</span>
+<span class="t-call">exit_group</span>(<span class="t-number">0</span>)                           = <span class="t-result">?</span>
+<span class="t-end">+++ exited with 0 +++</span></code></pre>
+              <ul class="key" aria-label="Parts of a line">
+                <li><span class="t-call">open</span> the call</li>
+                <li><span class="t-string">"..."</span> its arguments</li>
+                <li><span class="t-error">-1 ENOENT</span> the answer</li>
+              </ul>
+              <div class="tool-card__uses">
+                <h4>Used for</h4>
+                <ul class="tags">
+                  <li class="tag">Missing files</li>
+                  <li class="tag">Permission errors</li>
+                  <li class="tag">Crashes</li>
+                </ul>
+              </div>
+            </article>
+            <article class="tool-card">
+              <header class="tool-card__head">
+                <code class="tool-card__name">hex</code>
+                <h3>The raw form of the subject</h3>
+              </header>
+              <p>
+                Without <code>-s</code>, as the school project asks: the name of each call, then
+                its six registers as raw numbers in hexadecimal. A call that never returns, like
+                <code>exit_group</code>, ends with <code>?</code>.
+              </p>
+              <pre class="snippet" tabindex="0" aria-label="Example: strace of hello, hexadecimal"><code><span class="t-prompt">$</span> ./strace ./hello
+<span class="t-call">execve</span>(<span class="t-number">0xbf8ca380</span>, <span class="t-number">0xbf8cb668</span>, <span class="t-number">0xbf8cb670</span>) = <span class="t-result">0</span>
+<span class="t-dim">...</span>
+<span class="t-call">writev</span>(<span class="t-number">0x1</span>, <span class="t-number">0xbfcd3e50</span>, <span class="t-number">0x2</span>) = <span class="t-result">0x6</span>
+<span class="t-output">hello</span>
+<span class="t-call">exit_group</span>(<span class="t-number">0</span>) = <span class="t-result">?</span>
+<span class="t-end">+++ exited with 0 +++</span></code></pre>
+              <ul class="key" aria-label="Options">
+                <li><code>-s</code> decoded</li>
+                <li><code>-p PID</code> attach to a running process</li>
+              </ul>
+              <div class="tool-card__uses">
+                <h4>How it works</h4>
+                <ul class="tags">
+                  <li class="tag">ptrace</li>
+                  <li class="tag">One instruction at a time</li>
+                  <li class="tag">Registers</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="section" id="demo" aria-labelledby="demo-title">
+          <header class="section-head">
+            <p class="section-head__index">03</p>
+            <h2 id="demo-title">Try it</h2>
+            <p>
+              This tab runs a whole PC: an x86 processor emulated by v86, Linux 6.1 on it, and
+              this strace next to the real strace 6.1. The PC is 32-bit, so it runs the bonus
+              build, which traces 32-bit programs and names the flags. Start with the steps, then
+              trace the samples or type your own commands.
+            </p>
+          </header>
+          <div id="app" class="workspace" aria-busy="true">
+            <p class="loading">Loading the demo…</p>
+          </div>
+        </section>
+
+        <section class="section" id="architecture" aria-labelledby="arch-title">
+          <header class="section-head">
+            <p class="section-head__index">04</p>
+            <h2 id="arch-title">Architecture</h2>
+            <p>
+              The subject forbids PTRACE_SYSCALL, the request that stops a program at each system
+              call. So the program runs one instruction at a time, and strace looks at every
+              instruction before it executes.
+            </p>
+          </header>
+          <ol class="arch">
+            <li class="arch__col">
+              <h3 class="arch__label">Tracing</h3>
+              <div class="arch__box arch__box--accent"><strong>tracer</strong><span>Single-steps the program; a syscall, int $0x80 or sysenter instruction starts a call, the next stop gives its result.</span></div>
+              <div class="arch__box"><strong>process</strong><span>Starts the program stopped before execve, or attaches to a running one with -p.</span></div>
+            </li>
+            <li class="arch__col">
+              <h3 class="arch__label">Knowledge</h3>
+              <div class="arch__box"><strong>syscall_table</strong><span>Generated from Linux 6.1: name, argument count and kind, for x86-64 and i386.</span></div>
+              <div class="arch__box"><strong>decoders</strong><span>One per kind of argument: strings, flags, structures, signal sets, error names.</span></div>
+            </li>
+            <li class="arch__col">
+              <h3 class="arch__label">Builds</h3>
+              <div class="arch__box"><strong>strace</strong><span>The mandatory tool, for x86-64: constants and flags as numbers. Also built with AddressSanitizer and UBSan for the tests.</span></div>
+              <div class="arch__box"><strong>bonus/strace</strong><span>The bonus build: flags by name, and 32-bit programs. This page runs it, built for i386 with musl.</span></div>
+            </li>
+            <li class="arch__col">
+              <h3 class="arch__label">This page</h3>
+              <div class="arch__box"><strong>v86</strong><span>An x86 PC compiled to WebAssembly, with a small patch so that it can single-step, as ptrace needs.</span></div>
+              <div class="arch__box"><strong>Explanations</strong><span>Reads the trace back and explains each call, argument and error.</span></div>
+            </li>
+          </ol>
+        </section>
+
+        <section class="section" id="quality" aria-labelledby="quality-title">
+          <header class="section-head">
+            <p class="section-head__index">05</p>
+            <h2 id="quality-title">Tested against the real strace</h2>
+            <p>Every layer has its own tests, and the continuous integration runs them all on each push.</p>
+          </header>
+          <ul class="quality">
+            <li class="quality__item"><strong>29</strong><h3>Traces compared</h3><p>Each case traced by strace 6.1 and by this one, compared line by line: <code>-s</code> with <code>strace -X raw</code> for the program and with strace itself for the bonus build, the hexadecimal form with <code>strace -e raw=all</code>. Static and dynamic programs, failing calls, signals, crashes, children.</p></li>
+            <li class="quality__item"><strong>98</strong><h3>C unit tests</h3><p>Criterion, for both builds: command line, string quoting, flags, signal sets, structures and their edge cases, every table entry.</p></li>
+            <li class="quality__item"><strong>9</strong><h3>Golden and attach tests</h3><p>A program without libc whose trace is the same everywhere, -p attach and detach, error messages and their exit status 84.</p></li>
+            <li class="quality__item"><strong>90</strong><h3>Web tests</h3><p>62 Vitest tests for the parsers, the protocol, the subject record and the third-party list; 28 Playwright tests drive the page on desktop and on a phone, down to a 360 px screen.</p></li>
+          </ul>
+        </section>
+
+        <section class="section" id="notes" aria-labelledby="notes-title">
+          <header class="section-head">
+            <p class="section-head__index">06</p>
+            <h2 id="notes-title">Design notes</h2>
+            <p>Three choices that shape the project.</p>
+          </header>
+          <div class="notes">
+            <article>
+              <h3>One instruction at a time</h3>
+              <p>
+                Before each step, the tracer reads the bytes the program is about to run. A system
+                call instruction gives the arguments; the stop after it gives the result. Signals,
+                restarted calls and execve each have their own rule, checked on Linux 6.1.
+              </p>
+            </article>
+            <article>
+              <h3>Same answer as strace</h3>
+              <p>
+                With -s, the output follows strace 6.1 to the column: string escapes, abbreviated
+                structures, and flag order in the bonus build. The tests trace each sample with
+                both and compare the lines.
+              </p>
+            </article>
+            <article>
+              <h3>A real kernel, honestly</h3>
+              <p>
+                ptrace needs a real kernel. Here it is Linux in v86, which emulates a 32-bit PC, so
+                the page runs the bonus build, compiled for i386. v86 did not support the trap flag
+                that single-stepping relies on: a small patch adds it.
+              </p>
+            </article>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <p>Epitech project (2024). Designed and built by Arthur Dos Santos.</p>
+        <nav aria-label="Elsewhere">
+          <a href="https://github.com/arthurepitech">GitHub</a>
+          <a href="https://www.linkedin.com/in/arthur-dossantos-tech/">LinkedIn</a>
+          <a href="./third-party.html">Third-party software</a>
+        </nav>
+      </footer>
+    </div>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,2 @@
+./strace: invalid option '-x'
+USAGE: ./strace [-s] [-p <pid>|<command>]

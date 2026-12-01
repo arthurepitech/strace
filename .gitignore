@@ -1,0 +1,13 @@
+strace
+strace_sanitized
+unit_tests
+*.o
+*.gcda
+*.gcno
+.DS_Store
+tests/fixtures/bin/*
+!tests/fixtures/bin/nolibc
+__pycache__/
+strace_coverage
+coverage.txt
+functions.json

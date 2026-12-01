@@ -1,0 +1,2 @@
+./strace: must have a command or -p <pid>
+USAGE: ./strace [-s] [-p <pid>|<command>]

@@ -1,0 +1,2 @@
+./strace: invalid process id 'abc'
+USAGE: ./strace [-s] [-p <pid>|<command>]

@@ -1,0 +1,1 @@
+USAGE: ./strace [-s] [-p <pid>|<command>]
